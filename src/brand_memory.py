@@ -1,14 +1,13 @@
-# Brand memory model
+from __future__ import annotations
 
-This is a starter model for storing a user’s content profile.
-
-```python
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import asdict, dataclass, field
+from typing import Dict, List
 
 
 @dataclass
 class BrandProfile:
+    """Persistent voice and positioning profile used by the drafter and gate."""
+
     name: str
     audience: str
     positioning: str
@@ -20,17 +19,7 @@ class BrandProfile:
     weak_signals: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict:
-        return {
-            "name": self.name,
-            "audience": self.audience,
-            "positioning": self.positioning,
-            "tone": self.tone,
-            "values": self.values,
-            "banned_phrases": self.banned_phrases,
-            "proof_points": self.proof_points,
-            "strong_hooks": self.strong_hooks,
-            "weak_signals": self.weak_signals,
-        }
-```
+        return asdict(self)
 
-This is intentionally lightweight and extensible.
+
+__all__ = ["BrandProfile"]

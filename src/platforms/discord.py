@@ -39,7 +39,7 @@ class DiscordAdapter(PlatformAdapter):
             return PlatformResult(
                 platform_id=self.platform_id,
                 status="failed",
-                message=f"Discord publish failed: {exc}",
+                message=f"Discord publish failed: {type(exc).__name__}",
                 payload=payload,
             )
 
@@ -47,7 +47,7 @@ class DiscordAdapter(PlatformAdapter):
             platform_id=self.platform_id,
             status="published",
             message="Discord post sent successfully.",
-            payload={**payload, "webhook_url": self.webhook_url},
+            payload=payload,
         )
 
 

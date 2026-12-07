@@ -1,14 +1,15 @@
-# Claim safety heuristics
+from __future__ import annotations
 
-A simple starter evaluator for risk-prone content.
+from typing import Dict, List
 
-```python
-from typing import List, Dict
+HIGH_RISK_PHRASES = ("guaranteed results", "100% increase", "always wins")
 
 
 class ClaimSafetyChecker:
-    def __init__(self):
-        self.risky_keywords = [
+    """Early-warning heuristics for risky claims. Not a legal verifier."""
+
+    def __init__(self) -> None:
+        self.risky_keywords: List[str] = [
             "guaranteed",
             "#1",
             "best in class",
@@ -20,20 +21,19 @@ class ClaimSafetyChecker:
 
     def evaluate(self, text: str) -> Dict:
         lowered = text.lower()
-        hits = [keyword for keyword in self.risky_keywords if keyword in lowered]
+        hits = [k for k in self.risky_keywords if k in lowered]
 
         risk = "low"
         if hits:
             risk = "medium"
-
-        if any(word in lowered for word in ["guaranteed results", "100% increase", "always wins"]):
+        if any(p in lowered for p in HIGH_RISK_PHRASES):
             risk = "high"
 
         return {
             "risk": risk,
             "hits": hits,
-            "message": "Claim language should be checked against proof and audience context."
+            "message": "Claim language should be checked against proof and audience context.",
         }
-```
 
-This is not a legal verifier. It is a strong early-warning system.
+
+__all__ = ["ClaimSafetyChecker"]
