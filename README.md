@@ -103,19 +103,19 @@ That is the strategic foundation.
 ## Repo map
 
 ### Core strategy and product
-- `docs/startup-product-brief.md` — startup brief and market thesis
-- `docs/founder-pitch-2min.md` — concise founder pitch
-- `docs/product-requirements-doc.md` — product requirements, flows, and KPIs
-- `docs/launch-plan.md` — public launch and growth plan
-- `docs/roadmap-deck-outline.md` — board-facing product roadmap outline
-- `docs/90-day-mvp-build-roadmap.md` — 90-day execution plan
-- `docs/founder-pitch-deck-narrative.md` — narrative pitch deck
+- `docs/product/startup-product-brief.md` — startup brief and market thesis
+- `docs/pitch-and-launch/founder-pitch-2min.md` — concise founder pitch
+- `docs/product/product-requirements-doc.md` — product requirements, flows, and KPIs
+- `docs/pitch-and-launch/launch-plan.md` — public launch and growth plan
+- `docs/roadmap/roadmap-deck-outline.md` — board-facing product roadmap outline
+- `docs/roadmap/90-day-mvp-build-roadmap.md` — 90-day execution plan
+- `docs/pitch-and-launch/founder-pitch-deck-narrative.md` — narrative pitch deck
 
 ### Product system thinking
-- `docs/architecture.md` — app architecture overview
-- `docs/technical-data-model.md` — data model and database design
-- `docs/mvp-ticket-backlog.md` — MVP backlog and ticket scope
-- `docs/landing-page-copy.md` — launch page narrative and CTA copy
+- `docs/architecture/architecture.md` — app architecture overview
+- `docs/architecture/technical-data-model.md` — data model and database design
+- `docs/roadmap/mvp-ticket-backlog.md` — MVP backlog and ticket scope
+- `docs/pitch-and-launch/landing-page-copy.md` — launch page narrative and CTA copy
 
 ### Code starting points
 - `src/brand_memory.py` — starter brand memory profile model
